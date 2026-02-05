@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Survey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Global Reset & Variables */
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: #1f2937;
+        }
+        /* 2. Main Card Container */
+        
+        .card {
+            width: 100%;
+            max-width: 48rem;
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            position: relative;
+        }
+        /* 3. Header Section */
+        
+        .header {
+            background-color: #ff0000;
+            padding: 1.5rem 0.5rem;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header-tag {
+            background-color: #ffffff;
+            color: #ff0000;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            display: inline-block;
+            position: relative;
+            z-index: 10;
+        }
+        /* 4. Form Layout */
+        
+        .form-container {
+            padding: 2rem;
+        }
+        
+        .row-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .row-split {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        /* 5. Inputs & Labels */
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: #f9fafb;
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+        }
+        /* 6. Standard Radio Styling */
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-top: 0.5rem;
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #4b5563;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            cursor: pointer;
+        }
+        
+        .divider {
+            border-top: 1px solid #f3f4f6;
+            margin: 1.5rem 0;
+        }
+        /* 7. Buttons */
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f3f4f6;
+            margin-top: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .btn-group {
+                flex-direction: row;
+            }
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .btn-reset {
+            background-color: transparent;
+            border: 1px solid #d1d5db;
+            color: #4b5563;
+        }
+        
+        .btn-submit {
+            background-color: #0ab63e;
+            color: white;
+            border: none;
+        }
+        
+        .btn-submit:hover {
+            background-color: #09700e;
+        }
+        /* 8. Success State */
+        
+        .success-wrapper {
+            display: none;
+            padding: 3rem;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            min-height: 400px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .flex {
+            display: flex !important;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card fade-in">
+        <div class="header">
+            <img width="80px" height="80px" src="https://me-integration.knowmax.ai/serve/vodafone/14307970-f508-11f0-9d30-850aca2f2137-blob" alt="Logo">
+            <h1>Training Survey</h1>
+            <span class="header-tag">Mandatory Survey Post Training</span>
+        </div>
+
+        <div id="formContainer" class="form-container">
+            <form id="surveyForm">
+                <div class="row-split">
+                    <div>
+                        <label for="fullName">Full Name <i>(Optional)</i></label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter full name" class="input-field">
+                    </div>
+                    <div>
+                        <label for="email">Email <i>(Optional)</i></label>
+                        <input type="email" id="email" name="email" placeholder="abc@example.com" class="input-field">
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label for="trainingType">Select the training type you have attended</label>
+                    <select id="trainingType" name="trainingType" class="input-field" required>
+                        <option value="" disabled selected>-- Select Option --</option>
+                        <option value="New hire">New hire</option>
+                        <option value="Commercial /Process launch">Commercial / Process launch</option>
+                        <option value="Knowledge refresher">Knowledge refresher</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label for="trainerName">Write the trainer Name</label>
+                    <input type="text" id="trainerName" name="trainerName" placeholder="Enter Trainer Name" class="input-field" required>
+                </div>
+
+                <div class="divider"></div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label>Rate the training material and visuals (clarity & relevance):</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="materialRating" value="Excellent" required> Excellent</label>
+                        <label class="radio-option"><input type="radio" name="materialRating" value="Good"> Good</label>
+                        <label class="radio-option"><input type="radio" name="materialRating" value="Fair"> Fair</label>
+                        <label class="radio-option"><input type="radio" name="materialRating" value="Poor"> Poor</label>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label>Overall, how would you rate the training session?</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="sessionRating" value="Excellent" required> 😊 Excellent</label>
+                        <label class="radio-option"><input type="radio" name="sessionRating" value="Very Good"> 😊 Very Good</label>
+                        <label class="radio-option"><input type="radio" name="sessionRating" value="Good"> 😊 Good</label>
+                        <label class="radio-option"><input type="radio" name="sessionRating" value="Fair"> 😐 Fair</label>
+                        <label class="radio-option"><input type="radio" name="sessionRating" value="Poor"> ☹ Poor</label>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label>Overall, how would you rate the trainer?</label>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="trainerRating" value="Excellent" required> 😊 Excellent</label>
+                        <label class="radio-option"><input type="radio" name="trainerRating" value="Very Good"> 😊 Very Good</label>
+                        <label class="radio-option"><input type="radio" name="trainerRating" value="Good"> 😊 Good</label>
+                        <label class="radio-option"><input type="radio" name="trainerRating" value="Fair"> 😐 Fair</label>
+                        <label class="radio-option"><input type="radio" name="trainerRating" value="Poor"> ☹ Poor</label>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label for="feedback">Write your overall feedback about the training session /trainer.</label>
+                    <textarea id="feedback" name="feedback" rows="3" placeholder="Specify details" class="input-field"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="reset" class="btn btn-reset">Reset</button>
+                    <button type="submit" id="submitBtn" class="btn btn-submit">
+                        <span id="btnText">Submit Survey</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="successMessage" class="success-wrapper fade-in">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">😊 Happy to hear from you 😊</h2>
+            <p>Thanks for completing the training Survey</p>
+            <button onclick="location.reload()" class="btn btn-reset" style="margin-top: 2rem; width: auto;">Submit another response</button>
+        </div>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbylUr4lOCqpsvYQ2pTCpPVLkloYD3KCBrmEo9sPovLmSAIxh2N4aduXCjbOua0O-F34/exec';
+        const form = document.getElementById('surveyForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const formContainer = document.getElementById('formContainer');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            btnText.textContent = 'Submitting...';
+
+            fetch(scriptURL, {
+                    method: 'POST',
+                    body: new FormData(form)
+                })
+                .then(response => {
+                    formContainer.classList.add('hidden');
+                    successMessage.classList.add('flex');
+                })
+                .catch(error => {
+                    alert("Something went wrong. Please check your internet connection.");
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Submit Survey';
+                });
+        });
+    </script>
+</body>
+
+</html>
